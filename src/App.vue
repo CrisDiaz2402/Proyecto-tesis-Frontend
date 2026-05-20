@@ -1,8 +1,7 @@
-<!-- src/App.vue -->
 <template>
-  <RouterView />
+  <ChatView />
 </template>
 
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
+import ChatView from './components/ChatView.vue'
 </script>
