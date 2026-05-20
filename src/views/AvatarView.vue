@@ -1,7 +1,6 @@
 ﻿<template>
   <div class="w-full h-screen bg-gray-900 relative select-none">
 
-    <!-- Botones centrados abajo -->
     <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex gap-4">
       <button
         @click="hablar"
@@ -19,7 +18,6 @@
       </button>
     </div>
 
-    <!-- Canvas 3D -->
     <TresCanvas window-size clear-color="#111827" shadows>
       <TresPerspectiveCamera :position="[0, 1.7, 1.3]" :look-at="[0, 1.65, 0]" :fov="45" />
       <OrbitControls :target="[0, 1.65, 0]" enable-damping />
