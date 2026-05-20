@@ -1,8 +1,7 @@
-<!-- src/App.vue -->
 <template>
-  <RouterView />
+  <AvatarView />
 </template>
 
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
+import AvatarView from '@/views/AvatarView.vue'
 </script>
