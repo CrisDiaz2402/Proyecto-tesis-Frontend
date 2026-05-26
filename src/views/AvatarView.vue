@@ -107,7 +107,7 @@ import { ref, onMounted } from 'vue'
 import { TresCanvas } from '@tresjs/core'
 import { OrbitControls } from '@tresjs/cientos'
 import { Icon } from '@iconify/vue'
-import { RASA_URL, SESSION_STORAGE_KEY } from '@/config/config'
+import { consultarRAG } from '@/services/backendService'
 import TheAvatar from '@/components/avatar/TheAvatar.vue'
 
 const preguntaUsuario  = ref('')
@@ -178,15 +178,6 @@ const hablarTextoReal = (texto: string) => {
   synth.speak(utterance)
 }
 
-const obtenerIdSesion = (): string => {
-  let sessionId = sessionStorage.getItem(SESSION_STORAGE_KEY)
-  if (!sessionId) {
-    sessionId = 'user_' + Math.random().toString(36).substring(2, 11)
-    sessionStorage.setItem(SESSION_STORAGE_KEY, sessionId)
-  }
-  return sessionId
-}
-
 const enviarPregunta = async (textoDirecto?: string) => {
   const mensaje = textoDirecto || preguntaUsuario.value
   if (!mensaje.trim()) return
@@ -197,36 +188,20 @@ const enviarPregunta = async (textoDirecto?: string) => {
   respuestaBot.value = 'Pensando...'
 
   try {
-    const response = await fetch(`${RASA_URL}/webhooks/rest/webhook`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sender: obtenerIdSesion(), message: mensaje })
-    })
+    const data = await consultarRAG(mensaje)
 
-    const data = await response.json()
+    const texto = data.respuesta
+    respuestaBot.value = texto
 
-    if (data && data.length > 0) {
-      const texto = data
-        .map((msg: any) => msg.text)
-        .filter((t: any) => typeof t === 'string' && t.trim() !== '')
-        .join('\n\n')
+    const textoParaVoz = texto
+      .replace(/\*\*(.*?)\*\*/g, '$1')
+      .replace(/\*(.*?)\*/g, '$1')
+      .replace(/#+\s/g, '')
+      .replace(/\|/g, ', ')
 
-      respuestaBot.value = texto
-
-      const textoParaVoz = texto
-        .replace(/\*\*(.*?)\*\*/g, '$1')
-        .replace(/\*(.*?)\*/g, '$1')
-        .replace(/#+\s/g, '')
-        .replace(/\|/g, ', ')
-
-      hablarTextoReal(textoParaVoz)
-    } else {
-      const msg = 'No entendí, intenta de nuevo.'
-      respuestaBot.value = msg
-      hablarTextoReal(msg)
-    }
+    hablarTextoReal(textoParaVoz)
   } catch {
-    respuestaBot.value = 'Error de conexión con Rasa.'
+    respuestaBot.value = 'Error al conectar con el asistente.'
   } finally {
     cargando.value = false
     if (!textoDirecto) preguntaUsuario.value = ''

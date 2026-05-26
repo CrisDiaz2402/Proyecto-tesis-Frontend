@@ -170,10 +170,8 @@ import {
 
 const authStore = useAuthStore()
 
-// ── Estado de la Tabla ──
 const usuarios = ref<Usuario[]>([])
 
-// ── Estado del Modal de Formulario (Crear/Editar) ──
 const modalAbierto    = ref(false)
 const modoEdicion     = ref(false)
 const usuarioEditando = ref<Usuario | null>(null)
@@ -186,14 +184,12 @@ const form = ref({
   password: ''
 })
 
-// ── Estado del Modal de Confirmación ──
 const confirmModal = reactive({
   show: false,
   loading: false,
   user: null as Usuario | null
 })
 
-// ── Carga de Datos ──
 const cargarUsuarios = async () => {
   try {
     usuarios.value = await obtenerUsuarios()
@@ -204,7 +200,6 @@ const cargarUsuarios = async () => {
 
 onMounted(cargarUsuarios)
 
-// ── Lógica de Formulario ──
 const abrirModalCrear = () => {
   modoEdicion.value     = false
   usuarioEditando.value = null
@@ -260,7 +255,6 @@ const guardar = async () => {
   }
 }
 
-// ── Lógica de Eliminación con el nuevo Modal ──
 const confirmarEliminacion = (user: Usuario) => {
   confirmModal.user = user
   confirmModal.show = true

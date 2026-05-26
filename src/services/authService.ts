@@ -1,4 +1,3 @@
-// src/services/authService.ts
 import { BACKEND_URL } from '@/config/config'
 
 const TOKEN_KEY   = 'auth_token'
@@ -12,7 +11,6 @@ export interface LoginResponse {
   rol:          string
 }
 
-// ─── Llamada al backend ────────────────────────────────────────────────────────
 
 export async function loginAPI(username: string, password: string): Promise<LoginResponse> {
   const res = await fetch(`${BACKEND_URL}/api/auth/login`, {
@@ -29,7 +27,6 @@ export async function loginAPI(username: string, password: string): Promise<Logi
   return res.json()
 }
 
-// ─── Gestión del token en localStorage ────────────────────────────────────────
 
 export function guardarSesion(data: LoginResponse): void {
   localStorage.setItem(TOKEN_KEY,    data.access_token)
@@ -59,7 +56,6 @@ export function hayTokenGuardado(): boolean {
   return !!localStorage.getItem(TOKEN_KEY)
 }
 
-// ─── Header listo para usar en fetch ──────────────────────────────────────────
 
 export function getAuthHeaders(): Record<string, string> {
   const token = getToken()

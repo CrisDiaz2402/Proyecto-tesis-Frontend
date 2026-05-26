@@ -1,4 +1,3 @@
-<!-- src/components/ui/AppButton.vue -->
 <template>
   <button
     v-bind="$attrs"

@@ -1,4 +1,3 @@
-<!-- src/components/ui/AppInput.vue -->
 <template>
   <div class="flex flex-col gap-1.5">
 
@@ -29,7 +28,6 @@
         ]"
       />
 
-      <!-- Toggle para password -->
       <button
         v-if="isPassword"
         type="button"
@@ -39,7 +37,6 @@
         <Icon :icon="verPassword ? 'mdi:eye-off-outline' : 'mdi:eye-outline'" class="text-lg" />
       </button>
 
-      <!-- Ícono derecho genérico (si no es password) -->
       <Icon
         v-else-if="iconRight"
         :icon="iconRight"

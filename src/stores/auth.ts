@@ -1,4 +1,3 @@
-// src/stores/auth.ts
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import {
@@ -11,11 +10,8 @@ import {
 
 export const useAuthStore = defineStore('auth', () => {
 
-  // Inicializamos desde localStorage para sobrevivir recargas de página
   const username   = ref<string>(getUsernameGuardado())
   const isLoggedIn = ref<boolean>(hayTokenGuardado())
-
-  // ─── LOGIN ──────────────────────────────────────────────────────────────────
 
   async function login(user: string, password: string): Promise<boolean> {
     try {
@@ -25,11 +21,12 @@ export const useAuthStore = defineStore('auth', () => {
       isLoggedIn.value = true
       return true
     } catch {
+      limpiarSesion()
+      username.value   = ''
+      isLoggedIn.value = false
       return false
     }
   }
-
-  // ─── LOGOUT ─────────────────────────────────────────────────────────────────
 
   function logout() {
     limpiarSesion()

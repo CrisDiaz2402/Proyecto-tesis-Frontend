@@ -1,8 +1,6 @@
-<!-- src/components/monitor/MonitorConcurrencia.vue -->
-<template>
+﻿<template>
   <div class="flex flex-col gap-6">
 
-    <!-- Métricas globales -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
       <div
         v-for="m in metricas"
@@ -19,7 +17,6 @@
       </div>
     </div>
 
-    <!-- Consultas activas ahora mismo -->
     <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden">
       <div class="px-6 py-4 border-b border-gray-700 flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse shrink-0"></span>
@@ -48,7 +45,6 @@
       </div>
     </div>
 
-    <!-- Historial reciente -->
     <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden">
       <div class="px-6 py-4 border-b border-gray-700 flex items-center gap-2">
         <Icon icon="mdi:history" class="text-gray-400 text-lg" />
@@ -90,8 +86,8 @@
                 </span>
               </td>
               <td class="px-4 py-3 text-center">
-                <span v-if="r.cache" class="text-green-400 text-xs font-semibold">⚡ Sí</span>
-                <span v-else class="text-gray-500 text-xs">🤖 No</span>
+                <span v-if="r.cache" class="text-green-400 text-xs font-semibold">Sí</span>
+                <span v-else class="text-gray-500 text-xs">No</span>
               </td>
             </tr>
           </tbody>
@@ -99,7 +95,6 @@
       </div>
     </div>
 
-    <!-- Error de conexión -->
     <div
       v-if="errorConexion"
       class="flex items-center gap-3 bg-red-500/10 border border-red-500/20 rounded-xl p-4 text-red-300 text-sm"

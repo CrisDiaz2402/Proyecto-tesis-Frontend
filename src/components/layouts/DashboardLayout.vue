@@ -33,7 +33,7 @@
           to="/"
           class="flex items-center justify-center gap-2 w-full px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-semibold shadow-lg shadow-emerald-900/20 transition-all"
         >
-          <Icon icon="mdi:robot-3d" class="text-xl" />
+          <Icon icon="tabler:message-chatbot" class="text-xl" />
           Ir al Asistente 3D
         </RouterLink>
       </div>
@@ -65,7 +65,7 @@
         <h1 class="text-white text-sm font-semibold">{{ paginaActual }}</h1>
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-          <span class="text-gray-400 text-xs">Sistema RAG Online</span>
+          <span class="text-gray-400 text-xs">Sistema Avatar Academico</span>
         </div>
       </header>
 
@@ -90,9 +90,7 @@ const authStore = useAuthStore()
 
 const navItems = [
   { to: '/admin/documents',  label: 'Documentos',        icon: 'mdi:file-document-outline'  },
-  { to: '/admin/config',     label: 'Configuración IA',  icon: 'mdi:brain'                  },
-  { to: '/admin/evaluacion', label: 'Evaluador RAG',     icon: 'mdi:test-tube'              },
-  { to: '/admin/monitor',    label: 'Monitor',           icon: 'mdi:monitor-eye'            }, // ← NUEVO
+  { to: '/admin/monitor',    label: 'Monitor',           icon: 'mdi:monitor-eye'            },
   { to: '/admin/users',      label: 'Usuarios',          icon: 'mdi:account-group-outline'  },
 ]
 
